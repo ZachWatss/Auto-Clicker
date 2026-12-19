@@ -1,8 +1,6 @@
 import time
 import threading
 
-
-
 from pynput.mouse import Button, Controller
 from pynput.keyboard import Listener, KeyCode
 
@@ -11,8 +9,8 @@ d = 0.001
 btn = Button.left
 
 #Hotkeys
-startKey = KeyCode(char='m')
-exit_key = KeyCode(char='k')
+startKey = KeyCode(char="M")
+exit_key = KeyCode(char="k")
 
 class AutoClicker(threading.Thread):
     def __init__(self, d, btn):
@@ -56,9 +54,10 @@ def on_press(k):
         print("Exiting")
         return False #Stop Listener
 
-# Start listener for keyboard events
-listener = Listener(on_press=on_press)
-listener.start()
-listener.join()
+
+with Listener(on_press=on_press) as listener:
+    listener.join()
+
+
 
 
